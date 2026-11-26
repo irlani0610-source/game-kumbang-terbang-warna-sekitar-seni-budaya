@@ -1,0 +1,154 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Lomba Kumbang – Warna di Sekitar Kita</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--card:#fffdf7;--ink:#3b2a5a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--card:#2d2547;--ink:#fff4ff}}
+:root[data-theme="dark"]{--card:#2d2547;--ink:#fff4ff}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{font-family:Fredoka,'Comic Sans MS',sans-serif;color:var(--ink);background:linear-gradient(#7fd4ff,#c8f1ff 40%,#b9f08a 41%,#5fc650);background-attachment:fixed;overflow-x:hidden;user-select:none}
+#app{max-width:900px;margin:0 auto;padding:8px 12px 28px}
+#hud{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:700}
+.chip{background:var(--card);border-radius:20px;padding:6px 14px;box-shadow:0 4px 0 #0002}
+#bar{height:14px;background:#fff9;border-radius:9px;overflow:hidden;margin:10px 0 0}#bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff7ab6,#ffd23f);transition:width .5s}
+#track{position:relative;height:160px;margin:8px 0}
+.fl{position:absolute;bottom:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center}
+.st{width:6px;height:62px;background:linear-gradient(90deg,#2e9a3a,#5fd36a);border-radius:3px}
+.cr{width:30px;height:30px;border-radius:50%;position:relative;margin-bottom:-4px;background:radial-gradient(circle at 35% 30%,#fff9 0 15%,transparent 40%),var(--c);box-shadow:0 -17px 0 -5px var(--c),17px 0 0 -5px var(--c),0 17px 0 -5px var(--c),-17px 0 0 -5px var(--c);filter:drop-shadow(0 4px 3px #0005)}
+.cr::after{content:'';position:absolute;inset:8px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff7a8,#ffb300)}
+.gold .cr{transform:scale(1.5);transform-origin:bottom}.gold::before{content:'⭐';position:absolute;top:-34px;font-size:22px}
+#bt{position:absolute;font-size:38px;transform:translateX(-50%);transition:left .7s ease-in-out,bottom .6s ease-in;z-index:3;filter:drop-shadow(0 6px 3px #0005);line-height:1}
+#bt span,.free span{display:block}
+@keyframes hop{50%{transform:translateY(-44px) rotate(-12deg)}}.hop{animation:hop .7s}
+@keyframes spin{to{transform:rotate(720deg)}}.spin{animation:spin .8s}
+@keyframes wob{50%{transform:rotate(22deg) translateY(-8px)}}
+.free{position:fixed!important;transform:none!important;bottom:auto!important;transition:left 1.1s ease-in-out,top 1.1s ease-in-out!important;z-index:6;font-size:48px}.free span{animation:wob .4s infinite}
+#q{background:var(--card);border-radius:26px;padding:18px;box-shadow:0 8px 0 #0002}
+.qt{font-size:clamp(20px,4.6vw,28px);font-weight:700;margin-bottom:8px}
+.b{display:block;width:100%;font:inherit;font-weight:600;font-size:clamp(18px,4vw,24px);padding:12px 16px;margin:8px 0;border:0;border-radius:18px;background:#ffe9a8;color:#3b2a5a;box-shadow:0 5px 0 #d4a72c;cursor:pointer;text-align:left}
+.b:active{transform:translateY(3px)}.good{background:#8fe38f!important;box-shadow:0 5px 0 #3a9a3a!important}.bad{background:#ff9a9a!important;box-shadow:0 5px 0 #c44!important}
+.row{display:flex;gap:12px}.row .b{text-align:center}
+#in{width:100%;font:inherit;font-size:26px;padding:10px 14px;border-radius:16px;border:3px solid #c9a4ff;background:#fff;color:#3b2a5a}
+.mrow{position:relative;display:flex;align-items:center;gap:44px;margin-top:10px}.mc{flex:1}.mrow>.ml{flex:1;cursor:grab;touch-action:none;background:#ffc4e1;box-shadow:0 5px 0 #d6709f;position:relative}
+.ml::after{content:'';position:absolute;right:-12px;top:50%;margin-top:-8px;width:16px;height:16px;border-radius:50%;background:#ff5c8a;border:3px solid #fff}
+#sv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+#fb{min-height:44px;text-align:center;font-weight:700;font-size:clamp(18px,4vw,24px);margin:12px 0;padding:6px 12px;border-radius:16px}
+.fbg{background:#d6ffd6;color:#1d6b1d}.fbb{background:#ffe0e0;color:#a02020}
+.ov{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#2a1a5acc;z-index:10;padding:16px;overflow:auto}
+.box{background:var(--card);border-radius:28px;padding:22px;max-width:560px;width:100%;text-align:center;box-shadow:0 8px 0 #0003;margin:auto}
+.box h1{margin:0 0 6px;font-size:clamp(24px,6vw,34px)}.big{font-size:64px}
+.box input{width:100%;font:inherit;font-size:22px;padding:10px 14px;margin:6px 0;border-radius:14px;border:3px solid #c9a4ff;background:#fff;color:#3b2a5a}
+.go{font:inherit;font-weight:700;font-size:24px;padding:12px 28px;margin-top:10px;border:0;border-radius:30px;background:linear-gradient(#ff8ac0,#ff5c8a);color:#fff;box-shadow:0 6px 0 #c23c6c;cursor:pointer}
+.hide{display:none!important}
+#end{background:#fff3;}
+#cert{border:9px double #d4a72c;background:#fffdf0;color:#3b2a5a;border-radius:16px;padding:16px}
+#cert h2{margin:4px 0;font-size:clamp(26px,7vw,38px);color:#c2185b}#cert .nm{font-size:clamp(26px,7vw,36px);font-weight:700;border-bottom:3px dotted #d4a72c;display:inline-block;padding:0 14px;margin:4px 0;word-break:break-word}
+#cert p{margin:6px 0}.nil{font-size:clamp(34px,10vw,52px);font-weight:700;color:#e8590c}
+.cf{position:fixed;top:-40px;font-size:28px;z-index:7;animation:fall 3.5s linear forwards;pointer-events:none}@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@media print{@page{size:landscape;margin:10mm}body *{visibility:hidden}#cert,#cert *{visibility:visible}#end{position:static;background:none;display:block;padding:0}.box{box-shadow:none;background:none;padding:0}#cert{position:absolute;left:0;top:0;width:100%}}
+</style></head><body>
+<div id="app">
+ <div id="hud"><span class="chip" id="lt">🌼 Taman Bunga</span><span class="chip" id="nt">Soal 0/40</span><span class="chip" id="sk">⭐ 0</span></div>
+ <div id="bar"><i></i></div>
+ <div id="track"></div>
+ <div id="q"><div class="qt">Siap berlomba, teman kecil? 🪲</div></div>
+ <div id="fb"></div>
+</div>
+
+<div class="ov" id="st"><div class="box"><div class="big">🪲🌸</div><h1>Lomba Kumbang</h1><p style="margin:0 0 8px;font-weight:600">Warna di Sekitar Kita · Seni Budaya Kelas 1</p>
+<input id="nm" placeholder="Nama kamu" maxlength="40" autocomplete="off"><input id="kl" placeholder="Kelas (contoh: 1A)" maxlength="12" autocomplete="off">
+<div id="er" style="color:#c0392b;min-height:22px;font-weight:600"></div><button class="go" id="go">Mulai Lomba! 🌈</button></div></div>
+
+<div class="ov hide" id="lv"><div class="box"><div class="big" id="lvE"></div><h1 id="lvT"></h1><p id="lvP" style="font-size:20px;font-weight:600"></p><button class="go" id="lvGo">Ayo Terbang! 🚀</button></div></div>
+
+<div class="ov hide" id="end"><div class="box"><div id="cert"><div class="big" style="font-size:48px">🏆🪲🏆</div><h2>SERTIFIKAT</h2><p>Diberikan kepada:</p><div class="nm" id="cN"></div><p id="cK" style="font-weight:600;font-size:20px"></p>
+<p>Pemenang Lomba Kumbang Terbang di Taman Bunga<br>Seni Budaya · Warna di Sekitar Kita</p><p>Nilai:</p><div class="nil" id="cS"></div><p id="cM" style="font-weight:700"></p><p id="cD" style="font-size:15px"></p></div>
+<button class="go" onclick="window.print()">🖨️ Cetak Sertifikat</button> <button class="go" style="background:linear-gradient(#7fd4ff,#3a9be8);box-shadow:0 6px 0 #2672b0" onclick="location.reload()">🔁 Main Lagi</button></div></div>
+
+<script>
+const $=s=>document.querySelector(s),sleep=ms=>new Promise(r=>setTimeout(r,ms)),shuf=a=>[...a].sort(()=>Math.random()-.5);
+let ac;
+function note(f,t,d,ty,v){if(!ac)return;const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+t;o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(v||.18,n);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g);g.connect(ac.destination);o.start(n);o.stop(n+d+.05)}
+const seq=(a,s,ty,d)=>a.forEach((f,i)=>f&&note(f,i*s,d||s*1.6,ty||'sine'));
+const sOk=()=>seq([523,659,784,1047],.1,'triangle'),sNo=()=>seq([330,277,220,147],.2,'sawtooth',.3);
+const WIN=[523,523,784,659,784,1047,0,880,988,1047,1175,1047];
+const LV=[
+{n:'Level 1 – Sangat Mudah',e:'🌱',t:'pg',q:[
+['Warna daun pada umumnya adalah ....',['Hijau','Merah','Ungu'],0],
+['Kelinci memiliki bentuk dan warna yang ....',['Selalu sama','Berbeda-beda','Tidak memiliki warna'],1],
+['Warna dasar ada sebanyak ....',['Dua','Tiga','Empat'],1],
+['Berikut ini yang termasuk warna dasar adalah ....',['Oranye','Hijau','Merah'],2],
+['Warna dasar terdiri atas ....',['Merah, kuning, dan biru','Hijau, ungu, dan oranye','Merah, hijau, dan ungu'],0],
+['Merah dicampur dengan kuning menghasilkan warna ....',['Hijau','Oranye','Ungu'],1],
+['Kuning dicampur dengan biru menghasilkan warna ....',['Hijau','Oranye','Ungu'],0],
+['Merah dicampur dengan biru menghasilkan warna ....',['Hijau','Oranye','Ungu'],2],
+['Warna oranye, hijau, dan ungu termasuk warna ....',['Dasar','Campuran','Hitam'],1],
+['Bunga anggrek merupakan salah satu contoh ....',['Hewan','Tumbuhan','Benda mati'],1]]},
+{n:'Level 2 – Mudah',e:'🌷',t:'bs',q:[
+['Warna dasar ada tiga.',1],['Merah, kuning, dan biru adalah warna dasar.',1],['Warna hijau termasuk warna dasar.',0],
+['Merah dicampur kuning menghasilkan warna oranye.',1],['Kuning dicampur biru menghasilkan warna ungu.',0],
+['Merah dicampur biru menghasilkan warna ungu.',1],['Warna oranye termasuk warna campuran.',1],
+['Warna campuran dibuat dari warna dasar.',1],['Semua hewan memiliki bentuk dan warna yang sama.',0],['Kaktus dan anggrek termasuk tumbuhan.',1]]},
+{n:'Level 3 – Sedang',e:'🌻',t:'is',q:[
+['Warna dasar ada ... warna.',['tiga','3']],['Warna dasar yang pertama adalah ....',['merah']],['Warna dasar yang kedua adalah ....',['kuning']],
+['Warna dasar yang ketiga adalah ....',['biru']],['Merah dicampur kuning menghasilkan warna ....',['oranye','orange','jingga']],
+['Kuning dicampur biru menghasilkan warna ....',['hijau']],['Merah dicampur biru menghasilkan warna ....',['ungu']],
+['Warna hijau termasuk warna ....',['campuran']],['Kaktus dan anggrek termasuk jenis ....',['tumbuhan']],
+['Hewan dan tumbuhan memiliki bentuk dan warna yang ....',['berbedabeda','berbeda','beda']]]},
+{n:'Level 4 – Sulit',e:'🌺',t:'mt',q:[
+['Merah + kuning','Oranye'],['Kuning + biru','Hijau'],['Merah + biru','Ungu'],['Warna langit cerah','Biru'],['Warna buah pisang matang','Kuning'],
+['Warna daun pada umumnya','Hijau'],['Tanaman yang memiliki duri','Kaktus'],['Tanaman yang memiliki bunga indah','Anggrek'],
+['Salah satu contoh hewan','Kelinci'],['Salah satu warna dasar','Merah']]}];
+const C=['#ff5c8a','#ffb300','#ff7a3d','#9b5de5','#4dabf7','#ff6bd6','#f15bb5','#00c2a8','#ff4d4d','#7bd34f'];
+const X=i=>i?13+(i-1)*8.6:5,norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,''),fmt=n=>String(n).replace('.',',');
+let bt,btS,sc=0,n=0,cur=0,flyT=[];
+function build(l){const t=$('#track');t.innerHTML='<div class="fl" style="left:'+X(0)+'%"><div style="font-size:34px;margin-bottom:-6px">🌿</div></div>';
+ for(let i=0;i<10;i++){const g=l==3&&i==9,f=document.createElement('div');f.className='fl'+(g?' gold':'');f.style.left=X(i+1)+'%';f.style.setProperty('--c',g?'#ffd23f':C[(i+l*3)%10]);f.innerHTML='<div class="cr"></div><div class="st"></div>';t.appendChild(f)}
+ bt=document.createElement('div');bt.id='bt';bt.innerHTML='<span>🪲</span>';btS=bt.firstChild;t.appendChild(bt);at(0)}
+function at(i,hop){bt.style.left=X(i)+'%';bt.style.bottom=(i?100:12)+'px';if(hop){btS.classList.remove('hop');void btS.offsetWidth;btS.classList.add('hop')}}
+async function fall(){bt.style.bottom='6px';btS.classList.add('spin');await sleep(800);btS.classList.remove('spin');bt.style.bottom='100px'}
+function hud(d){$('#lt').textContent=LV[cur].e+' '+LV[cur].n;$('#nt').textContent='Soal '+Math.min(n,40)+'/40';$('#sk').textContent='⭐ '+fmt(sc*2.5);$('#bar i').style.width=(d/40*100)+'%'}
+function say(c,t){const f=$('#fb');f.className=c;f.textContent=t}
+function ask(lv,d){return new Promise(res=>{const q=$('#q');let dn=0;q.style.pointerEvents='auto';
+ const fin=(ok,a)=>{if(dn)return;dn=1;q.style.pointerEvents='none';res({ok,a})};
+ const hd=`<div class="qt">${n}. ${lv.t=='is'?d[0]:d[0]}</div>`;
+ if(lv.t=='pg'){q.innerHTML=hd+d[1].map((o,i)=>`<button class="b">${'ABC'[i]}. ${o}</button>`).join('');
+  q.querySelectorAll('.b').forEach((b,i)=>b.onclick=()=>{const ok=i==d[2];b.classList.add(ok?'good':'bad');if(!ok)q.querySelectorAll('.b')[d[2]].classList.add('good');fin(ok,d[1][d[2]])})}
+ else if(lv.t=='bs'){q.innerHTML=hd+'<div class="qt" style="font-size:18px;opacity:.8">Benar atau salah?</div><div class="row"><button class="b" data-v="1">✅ BENAR</button><button class="b" data-v="0">❌ SALAH</button></div>';
+  q.querySelectorAll('.b').forEach(b=>b.onclick=()=>{const ok=+b.dataset.v==d[1];b.classList.add(ok?'good':'bad');fin(ok,d[1]?'Benar':'Salah')})}
+ else if(lv.t=='is'){q.innerHTML=hd+'<input id="in" placeholder="Tulis jawabanmu..." autocomplete="off" autocapitalize="off"><button class="go" id="jw">Jawab ✏️</button>';
+  const inp=$('#in'),go=()=>{const v=norm(inp.value);if(!v)return;const ok=d[1].includes(v);inp.style.background=ok?'#8fe38f':'#ff9a9a';fin(ok,d[1][0]=='berbedabeda'?'berbeda-beda':d[1][0])};
+  $('#jw').onclick=go;inp.onkeydown=e=>{if(e.key=='Enter')go()};inp.focus({preventScroll:true})}
+ else{const pool=LV[3].q.map(x=>x[1]),op=shuf([d[1],...shuf([...new Set(pool.filter(x=>x!=d[1]))]).slice(0,3)]);
+  q.innerHTML='<div class="qt">'+n+'. Tarik garis dari soal ke jawaban yang benar! ✏️</div><div class="mrow"><svg id="sv"><line id="ln" stroke="#ff5c8a" stroke-width="6" stroke-linecap="round" visibility="hidden"/></svg><div class="b ml">'+d[0]+'</div><div class="mc">'+op.map(o=>'<button class="b mo">'+o+'</button>').join('')+'</div></div>';
+  const row=$('.mrow'),ml=$('.ml'),ln=$('#ln'),P=(el,right)=>{const r=row.getBoundingClientRect(),e=el.getBoundingClientRect();return[(right?e.right:e.left)-r.left,e.top+e.height/2-r.top]};
+  const end=(x,y)=>{ln.setAttribute('x2',x);ln.setAttribute('y2',y)},pk=b=>{if(dn)return;const[x,y]=P(b);end(x,y);const ok=b.textContent==d[1];ln.setAttribute('stroke',ok?'#2fb344':'#e03131');b.classList.add(ok?'good':'bad');if(!ok)[...q.querySelectorAll('.mo')].find(z=>z.textContent==d[1]).classList.add('good');fin(ok,d[1])};
+  let drag=0;ml.onpointerdown=e=>{if(dn)return;drag=1;ml.setPointerCapture(e.pointerId);const[x,y]=P(ml,1);ln.setAttribute('x1',x+4);ln.setAttribute('y1',y);end(x+4,y);ln.setAttribute('stroke','#ff5c8a');ln.setAttribute('visibility','visible')};
+  ml.onpointermove=e=>{if(!drag)return;const r=row.getBoundingClientRect();end(e.clientX-r.left,e.clientY-r.top)};
+  ml.onpointerup=e=>{if(!drag)return;drag=0;const el=document.elementFromPoint(e.clientX,e.clientY),b=el&&el.closest('.mo');if(b)pk(b);else ln.setAttribute('visibility','hidden')};
+  q.querySelectorAll('.mo').forEach(b=>b.onclick=()=>{const[x,y]=P(ml,1);ln.setAttribute('x1',x+4);ln.setAttribute('y1',y);ln.setAttribute('visibility','visible');pk(b)})}
+})}
+function intro(l,i){return new Promise(r=>{$('#lvE').textContent=l.e;$('#lvT').textContent=l.n;$('#lvP').textContent=['Pilih jawaban yang benar!','Benar atau salah ya?','Tulis jawabanmu dengan huruf!','Tarik garis ke jawaban yang tepat!'][i];$('#lv').classList.remove('hide');$('#lvGo').onclick=()=>{$('#lv').classList.add('hide');r()}})}
+async function play(){
+ for(cur=0;cur<4;cur++){const lv=LV[cur];await intro(lv,cur);build(cur);say('','');
+  for(let i=0;i<10;i++){n++;hud(n-1);const r=await ask(lv,lv.q[i]);
+   if(r.ok){sc++;sOk();say('fbg',shuf(['Hebat! 🎉','Pintar sekali! ⭐','Betul! 👏','Mantap! 🌟'])[0]);at(i+1,1);await sleep(1300)}
+   else{sNo();say('fbb','Ups, belum tepat. Jawabannya: '+r.a);at(i+1,1);await sleep(750);await fall();await sleep(900)}
+   hud(n)}}
+ finale()}
+function finale(){
+ say('fbg','🎉 Hore! Kumbang sampai di bunga terakhir! 🎉');seq(WIN,.17,'triangle');
+ for(let i=0;i<30;i++)setTimeout(()=>{const c=document.createElement('div');c.className='cf';c.textContent=['🌸','🌼','🎉','⭐','🌺'][i%5];c.style.left=Math.random()*95+'vw';document.body.appendChild(c);setTimeout(()=>c.remove(),3600)},i*120);
+ const r=bt.getBoundingClientRect(),bs=[bt];for(let k=0;k<2;k++){const c=bt.cloneNode(true);c.removeAttribute('id');document.body.appendChild(c);bs.push(c)}
+ bs.forEach((b,k)=>{b.style.left=(r.left+r.width/2+k*20)+'px';b.style.top=r.top+'px';document.body.appendChild(b)});
+ void document.body.offsetWidth;bs.forEach(b=>b.classList.add('free'));
+ const mv=()=>bs.forEach(b=>{b.style.left=Math.random()*(innerWidth-60)+'px';b.style.top=Math.random()*(innerHeight-80)+'px'});
+ setTimeout(mv,50);flyT.push(setInterval(mv,1200),setInterval(()=>seq(WIN,.17,'triangle'),2800));
+ const s=sc*2.5;$('#cN').textContent=$('#nm').value.trim();$('#cK').textContent='Kelas '+$('#kl').value.trim();$('#cS').textContent=fmt(s)+' / 100';
+ $('#cM').textContent=s>=85?'Luar biasa! Kamu hebat sekali! 🌟':s>=60?'Bagus! Terus belajar ya! 🌈':'Semangat! Ayo belajar lagi! 💪';
+ $('#cD').textContent=new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
+ setTimeout(()=>$('#end').classList.remove('hide'),3000)}
+$('#go').onclick=()=>{if(!$('#nm').value.trim()||!$('#kl').value.trim()){$('#er').textContent='Isi nama dan kelas dulu ya! 😊';return}
+ try{ac=new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}
+ $('#st').classList.add('hide');seq([392,523,659],.12,'triangle');play()};
+</script></body></html>
